@@ -305,7 +305,7 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import realDatabaseService from '@/api/realDatabase'
 
 const loading = ref(false)
-const selectedSemester = ref('2024-1')
+const selectedSemester = ref('2025-2')
 const showSelectedOnly = ref(false)
 const showResultDialog = ref(false)
 const showCourseDetailDialog = ref(false)
@@ -335,9 +335,29 @@ const totalCourses = ref(0)
 const loadCourses = async () => {
   try {
     loading.value = true
-    const allCourses = await realDatabaseService.getAllCourses()
-    courses.value = allCourses
-    console.log('加载的课程数据:', allCourses)
+    const [allCourses, teachers] = await Promise.all([
+      realDatabaseService.getAllCourses(),
+      realDatabaseService.getTeachers()
+    ])
+    const teacherMap = new Map((teachers || []).map(t => [t.id, t.name]))
+    // 统一字段映射，保证表格可显示
+    courses.value = (allCourses || []).map(c => ({
+      ...c,
+      name: c.name || c.course_name || '',
+      code: c.code || c.course_code || '',
+      teacher: c.teacher || teacherMap.get(c.teacher_id) || '',
+      // 兼容部分字段命名
+      course_type: c.course_type,
+      delivery_mode: c.delivery_mode,
+      schedule: c.schedule,
+      location: c.location,
+      capacity: c.capacity,
+      selected: c.selected || 0,
+      weekDay: c.weekDay,
+      startTime: c.startTime,
+      endTime: c.endTime
+    }))
+    console.log('加载的课程数据(已映射):', courses.value)
   } catch (error) {
     ElMessage.error('加载课程数据失败')
     console.error('加载课程失败:', error)
@@ -350,9 +370,19 @@ const loadCourses = async () => {
 const loadSelectedCourses = async () => {
   try {
     const studentId = 1 // 当前学生ID
-    const studentCourses = await realDatabaseService.getStudentCourses(studentId)
-    selectedCourses.value = studentCourses
-    console.log('加载的已选课程:', studentCourses)
+    const [studentCourses, teachers] = await Promise.all([
+      realDatabaseService.getStudentCourses(studentId),
+      realDatabaseService.getTeachers()
+    ])
+    const teacherMap = new Map((teachers || []).map(t => [t.id, t.name]))
+    // 统一字段，便于冲突检测与展示
+    selectedCourses.value = (studentCourses || []).map(c => ({
+      ...c,
+      name: c.name || c.course_name || '',
+      code: c.code || c.course_code || '',
+      teacher: c.teacher || teacherMap.get(c.teacher_id) || ''
+    }))
+    console.log('加载的已选课程(已映射):', selectedCourses.value)
   } catch (error) {
     console.error('加载已选课程失败:', error)
   }

@@ -4130,7 +4130,6 @@ class RealDatabaseService {
       
       // 周二课程
       2: { day: 2, startTime: '08:00', endTime: '11:10', classroom: 'A102', teacher_id: 2, periods: 4 }, // 操作系统 - 周二 4节 (08:00-11:10)
-      7: { day: 2, startTime: '14:00', endTime: '17:10', classroom: 'A107', teacher_id: 7, periods: 4 }, // 机器学习 - 周二 4节 (14:00-17:10)
       
       // 周三课程
       3: { day: 3, startTime: '08:00', endTime: '11:10', classroom: 'A103', teacher_id: 3, periods: 4 }, // 数据库原理 - 周三 4节 (08:00-11:10)
