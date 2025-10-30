@@ -4113,8 +4113,8 @@ class RealDatabaseService {
       1: { day: 1, startTime: '08:00', endTime: '11:10', classroom: 'A101', teacher_id: 1, periods: 4 }, // 数据结构 - 周一 4节 (08:00-11:10)
       47: { day: 1, startTime: '14:00', endTime: '17:10', classroom: 'A205', teacher_id: 1, periods: 4 }, // 数据结构实验 - 周一 4节 (14:00-17:10)
       
-      // T001教师的课程 - 周二
-      43: { day: 2, startTime: '08:00', endTime: '09:30', classroom: 'A201', teacher_id: 1, periods: 2 }, // 算法导论 - 周二 2节 (08:00-09:30)
+      // T001教师的课程 - 周二（调整以避免与“操作系统”上午冲突）
+      43: { day: 2, startTime: '14:00', endTime: '15:30', classroom: 'A201', teacher_id: 1, periods: 2 }, // 算法导论 - 周二 2节 (14:00-15:30)
       
       // T001教师的课程 - 周三
       44: { day: 3, startTime: '08:00', endTime: '11:10', classroom: 'A202', teacher_id: 1, periods: 4 }, // 程序设计基础 - 周三 4节 (08:00-11:10)
