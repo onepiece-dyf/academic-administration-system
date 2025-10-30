@@ -341,22 +341,28 @@ const loadCourses = async () => {
     ])
     const teacherMap = new Map((teachers || []).map(t => [t.id, t.name]))
     // 统一字段映射，保证表格可显示
-    courses.value = (allCourses || []).map(c => ({
-      ...c,
-      name: c.name || c.course_name || '',
-      code: c.code || c.course_code || '',
-      teacher: c.teacher || teacherMap.get(c.teacher_id) || '',
-      // 兼容部分字段命名
-      course_type: c.course_type,
-      delivery_mode: c.delivery_mode,
-      schedule: c.schedule,
-      location: c.location,
-      capacity: c.capacity,
-      selected: c.selected || 0,
-      weekDay: c.weekDay,
-      startTime: c.startTime,
-      endTime: c.endTime
-    }))
+    courses.value = (allCourses || []).map(c => {
+      // 类型转中文
+      let rawType = c.course_type || c.type
+      let displayType = rawType === 'required' ? '必修' : rawType === 'elective' ? '选修' : rawType === 'practical' ? '实践课' : (rawType || '')
+      return {
+        ...c,
+        name: c.name || c.course_name || '',
+        code: c.code || c.course_code || '',
+        hours: c.hours !== undefined ? c.hours : c.class_hours !== undefined ? c.class_hours : (typeof c.credits === 'number' ? c.credits * 16 : ''),
+        credits: c.credits,
+        course_type: displayType,
+        delivery_mode: c.delivery_mode,
+        teacher: c.teacher || teacherMap.get(c.teacher_id) || '',
+        schedule: c.schedule,
+        location: c.location,
+        capacity: c.capacity,
+        selected: c.selected || 0,
+        weekDay: c.weekDay,
+        startTime: c.startTime,
+        endTime: c.endTime
+      }
+    })
     console.log('加载的课程数据(已映射):', courses.value)
   } catch (error) {
     ElMessage.error('加载课程数据失败')
