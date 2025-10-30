@@ -379,4 +379,12 @@ router.beforeEach((to, from, next) => {
   next()
 })
 
+// 根据角色/路由设置页面标题
+router.afterEach((to) => {
+  const path = to.path || ''
+  // 管理端与用户端不同系统名
+  const systemName = path.startsWith('/admin') ? '智慧教育后台管理系统' : 'EduVision Elite'
+  document.title = systemName
+})
+
 export default router
