@@ -209,7 +209,7 @@ import { Download, Trophy, Medal, TrendCharts, Document } from '@element-plus/ic
 import realDatabaseService from '@/api/realDatabase'
 
 const loading = ref(false)
-const selectedSemester = ref('2024-1')
+const selectedSemester = ref('2025-1')
 const grades = ref([])
 
 const filterForm = reactive({
@@ -223,9 +223,26 @@ const loadGrades = async () => {
   try {
     loading.value = true
     const studentId = 1 // 张明的学生ID
-    const gradesData = await realDatabaseService.getStudentGrades(studentId)
-    grades.value = gradesData
-    console.log('从真实数据库加载成绩数据:', grades.value.length, '条记录')
+    const [gradesData, teachers, courses] = await Promise.all([
+      realDatabaseService.getStudentGrades(studentId),
+      realDatabaseService.getTeachers(),
+      realDatabaseService.getAllCourses()
+    ])
+    const teacherMap = new Map((teachers || []).map(t => [t.id, t.name]))
+    const courseMap = new Map((courses || []).map(c => [c.id, c]))
+    // 统一字段和教师名
+    grades.value = (gradesData || []).map(g => {
+      const course = courseMap.get(g.course_id) || {}
+      return {
+        ...g,
+        course_code: g.course_code || course.course_code || course.code || '',
+        course_name: g.course_name || course.course_name || course.name || '',
+        teacher: teacherMap.get(g.teacher_id) || '',
+        credits: g.credits !== undefined ? g.credits : course.credits || '',
+        semester: g.semester || course.semester || '',
+      }
+    })
+    console.log('真实成绩数据(已映射):', grades.value)
   } catch (error) {
     console.error('加载成绩数据失败:', error)
     ElMessage.error('加载成绩数据失败')
