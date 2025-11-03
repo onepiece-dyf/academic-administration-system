@@ -251,6 +251,7 @@ const currentSubmissions = ref([])
 
 const courses = ref([])
 const homework = ref([])
+const homeworkSubmissions = ref([])
 
 const filterForm = reactive({
   courseId: '',
@@ -429,7 +430,11 @@ const loadData = async () => {
     courses.value = allCourses.filter(course => course.teacher_id === teacherId)
 
     // 获取作业数据
-    homework.value = await realDatabaseService.getTeacherHomework(teacherId)
+    const rawHomework = await realDatabaseService.getTeacherHomework(teacherId)
+    // 获取所有作业提交记录
+    homeworkSubmissions.value = await realDatabaseService.getAllHomeworkSubmissions ? await realDatabaseService.getAllHomeworkSubmissions() : [];
+    // 修正后的作业数据
+    homework.value = rawHomework.map(hw => mapHomework(hw, homeworkSubmissions.value))
 
     if (homework.value.length === 0) {
       ElMessage.warning('暂无作业数据')
@@ -448,6 +453,22 @@ const loadData = async () => {
 onMounted(() => {
   loadData()
 })
+
+const mapHomework = (hw, submissions) => {
+  let status = hw.status;
+  if (status === 'published') status = 'active';
+  if (status === 'draft') status = 'expired';
+
+  const submission_count = hw.submitted_students; // 提交人数
+  const graded_count = submissions.filter(s => s.homework_id === hw.id && s.status === 'graded').length; // 已批改
+
+  return {
+    ...hw,
+    status,
+    submission_count,
+    graded_count
+  };
+}
 </script>
 
 <style scoped>

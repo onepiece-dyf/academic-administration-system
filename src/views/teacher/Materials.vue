@@ -451,7 +451,6 @@ onMounted(() => {
   loadData()
 })
 </script>
-
 <style scoped>
 .teacher-materials-page {
   padding: 20px;
@@ -594,3 +593,4 @@ onMounted(() => {
   }
 }
 </style>
+

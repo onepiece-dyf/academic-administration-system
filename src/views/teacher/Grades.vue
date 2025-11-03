@@ -346,18 +346,24 @@ const getScoreTagType = (score) => {
 
 const getStatusLabel = (status) => {
   const statusMap = {
-    'final': '最终成绩',
+    'final': '已确定',
+    'completed': '已确定',
     'midterm': '期中成绩',
-    'quiz': '小测验'
+    'quiz': '小测验',
+    'in_progress': '进行中',
+    'pending': '待定',
   }
-  return statusMap[status] || status
+  return statusMap[status] || status || '未知'
 }
 
 const getStatusTagType = (status) => {
   const statusMap = {
     'final': 'success',
+    'completed': 'success',
     'midterm': 'warning',
-    'quiz': 'info'
+    'quiz': 'info',
+    'in_progress': 'warning',
+    'pending': 'info'
   }
   return statusMap[status] || 'info'
 }

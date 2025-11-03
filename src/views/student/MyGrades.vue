@@ -325,7 +325,8 @@ const classRank = computed(() => {
 
 const semesterTrend = computed(() => {
   const gradesList = grades.value || []
-  const semesters = [...new Set(gradesList.map(g => g?.semester).filter(Boolean))].sort()
+  let semesters = [...new Set(gradesList.map(g => g?.semester).filter(Boolean))].sort()
+  if (semesters.length === 0) semesters = ['暂无数据']
   return semesters.map(semester => {
     const semesterGrades = gradesList.filter(g => g && g.semester === semester && g.gpa !== null && g.gpa !== undefined)
     const avgGPA = semesterGrades.length > 0 ? 
@@ -338,20 +339,21 @@ const semesterTrend = computed(() => {
 })
 
 const typeDistribution = computed(() => {
-  const types = {}
   const gradesList = grades.value || []
-  gradesList.forEach(grade => {
-    if (grade && grade.course_name) {
-      const type = grade.course_name.includes('基础') || grade.course_name.includes('原理') ? '必修课' : '选修课'
-      types[type] = (types[type] || 0) + 1
-    }
+  // 优先用 course_type 字段
+  const typeMap = { required: '必修课', elective: '选修课', practical: '实践课' }
+  const typeCounter = {}
+  gradesList.forEach(g => {
+    let t = g.course_type || g.type
+    let displayType = typeMap[t] || '其他'
+    typeCounter[displayType] = (typeCounter[displayType] || 0) + 1
   })
-  
   const total = gradesList.length
-  return Object.entries(types).map(([name, count]) => ({
-    name,
-    count,
-    percentage: ((count / total) * 100).toFixed(1)
+  if (total <= 0) {
+    return [{ name: '暂无数据', count: 0, percentage: 100 }]
+  }
+  return Object.entries(typeCounter).map(([name, count]) => ({
+    name, count, percentage: ((count / total) * 100).toFixed(1)
   }))
 })
 
@@ -381,22 +383,18 @@ const getGradeTagType = (grade) => {
 
 const getStatusTagType = (status) => {
   if (!status) return 'info'
-  const typeMap = {
-    'final': 'success',
-    'in_progress': 'warning',
-    'pending': 'info'
-  }
-  return typeMap[status] || 'info'
+  if (status === 'final' || status === 'completed') return 'success'
+  if (status === 'in_progress') return 'warning'
+  if (status === 'pending') return 'info'
+  return 'info'
 }
 
 const getStatusText = (status) => {
   if (!status) return '未知'
-  const textMap = {
-    'final': '已确定',
-    'in_progress': '进行中',
-    'pending': '待定'
-  }
-  return textMap[status] || status
+  if (status === 'final' || status === 'completed') return '已确定'
+  if (status === 'in_progress') return '进行中'
+  if (status === 'pending') return '待定'
+  return status
 }
 
 const formatDate = (dateString) => {

@@ -156,30 +156,29 @@ const realData = {
     { id: 119, teacher_no: 'T119', name: '赵老师', gender: '男', college_id: 9, title: '副教授', status: '在职' },
     { id: 120, teacher_no: 'T120', name: '刘老师', gender: '女', college_id: 9, title: '讲师', status: '在职' }
   ],
-  
   // 学生数据 (540名学生) - 大幅增加
   students: [
     // 计算机学院 (80人)
-    { id: 1, student_no: 'S20210001', name: '张明', gender: '男', college_id: 1, major: '计算机科学与技术', grade: 2021, status: '在读' },
-    { id: 2, student_no: 'S20210002', name: '李华', gender: '男', college_id: 1, major: '计算机科学与技术', grade: 2021, status: '在读' },
-    { id: 3, student_no: 'S20210003', name: '王芳', gender: '女', college_id: 1, major: '计算机科学与技术', grade: 2021, status: '在读' },
-    { id: 4, student_no: 'S20210004', name: '刘强', gender: '男', college_id: 1, major: '计算机科学与技术', grade: 2021, status: '在读' },
-    { id: 5, student_no: 'S20210005', name: '陈静', gender: '女', college_id: 1, major: '计算机科学与技术', grade: 2021, status: '在读' },
-    { id: 6, student_no: 'S20210006', name: '赵军', gender: '男', college_id: 1, major: '计算机科学与技术', grade: 2021, status: '在读' },
-    { id: 7, student_no: 'S20210007', name: '吴敏', gender: '女', college_id: 1, major: '计算机科学与技术', grade: 2021, status: '在读' },
-    { id: 8, student_no: 'S20210008', name: '周磊', gender: '男', college_id: 1, major: '计算机科学与技术', grade: 2021, status: '在读' },
-    { id: 9, student_no: 'S20210009', name: '徐浩', gender: '男', college_id: 1, major: '计算机科学与技术', grade: 2021, status: '在读' },
-    { id: 10, student_no: 'S20210010', name: '孙丽', gender: '女', college_id: 1, major: '计算机科学与技术', grade: 2021, status: '在读' },
-    { id: 11, student_no: 'S20210011', name: '朱勇', gender: '男', college_id: 1, major: '软件工程', grade: 2021, status: '在读' },
-    { id: 12, student_no: 'S20210012', name: '马红', gender: '女', college_id: 1, major: '软件工程', grade: 2021, status: '在读' },
-    { id: 13, student_no: 'S20210013', name: '黄涛', gender: '男', college_id: 1, major: '软件工程', grade: 2021, status: '在读' },
-    { id: 14, student_no: 'S20210014', name: '林雪', gender: '女', college_id: 1, major: '软件工程', grade: 2021, status: '在读' },
-    { id: 15, student_no: 'S20210015', name: '许亮', gender: '男', college_id: 1, major: '软件工程', grade: 2021, status: '在读' },
-    { id: 16, student_no: 'S20210016', name: '何文', gender: '男', college_id: 1, major: '网络工程', grade: 2021, status: '在读' },
-    { id: 17, student_no: 'S20210017', name: '郑梅', gender: '女', college_id: 1, major: '网络工程', grade: 2021, status: '在读' },
-    { id: 18, student_no: 'S20210018', name: '杨波', gender: '男', college_id: 1, major: '网络工程', grade: 2021, status: '在读' },
-    { id: 19, student_no: 'S20210019', name: '罗佳', gender: '女', college_id: 1, major: '网络工程', grade: 2021, status: '在读' },
-    { id: 20, student_no: 'S20210020', name: '高鹏', gender: '男', college_id: 1, major: '网络工程', grade: 2021, status: '在读' },
+    { id: 1, student_no: 'S20210001', name: '张明',   gender: '男', college_id: 1, major: '计算机科学与技术', grade: 2021, status: '在读', phone: '13812345601', email: 'zhangming@email.com' },
+    { id: 2, student_no: 'S20210002', name: '李华',   gender: '男', college_id: 1, major: '计算机科学与技术', grade: 2021, status: '在读', phone: '13812345602', email: 'lihua@email.com' },
+    { id: 3, student_no: 'S20210003', name: '王芳',   gender: '女', college_id: 1, major: '计算机科学与技术', grade: 2021, status: '在读', phone: '13812345603', email: 'wangfang@email.com' },
+    { id: 4, student_no: 'S20210004', name: '刘强',   gender: '男', college_id: 1, major: '计算机科学与技术', grade: 2021, status: '在读', phone: '13812345604', email: 'liqiang@email.com' },
+    { id: 5, student_no: 'S20210005', name: '陈静',   gender: '女', college_id: 1, major: '计算机科学与技术', grade: 2021, status: '在读', phone: '13812345605', email: 'chenjing@email.com' },
+    { id: 6, student_no: 'S20210006', name: '赵军',   gender: '男', college_id: 1, major: '计算机科学与技术', grade: 2021, status: '在读', phone: '13812345606', email: 'zhaojun@email.com' },
+    { id: 7, student_no: 'S20210007', name: '吴敏',   gender: '女', college_id: 1, major: '计算机科学与技术', grade: 2021, status: '在读', phone: '13812345607', email: 'wumin@email.com' },
+    { id: 8, student_no: 'S20210008', name: '周磊',   gender: '男', college_id: 1, major: '计算机科学与技术', grade: 2021, status: '在读', phone: '13812345608', email: 'zhoulei@email.com' },
+    { id: 9, student_no: 'S20210009', name: '徐浩',   gender: '男', college_id: 1, major: '计算机科学与技术', grade: 2021, status: '在读', phone: '13812345609', email: 'xuhao@email.com' },
+    { id: 10, student_no: 'S20210010', name: '孙丽',  gender: '女', college_id: 1, major: '计算机科学与技术', grade: 2021, status: '在读', phone: '13812345610', email: 'sunli@email.com' },
+    { id: 11, student_no: 'S20210011', name: '朱勇',  gender: '男', college_id: 1, major: '软件工程', grade: 2021, status: '在读', phone: '13812345611', email: 'zhuyong@email.com' },
+    { id: 12, student_no: 'S20210012', name: '马红',  gender: '女', college_id: 1, major: '软件工程', grade: 2021, status: '在读', phone: '13812345612', email: 'mahong@email.com' },
+    { id: 13, student_no: 'S20210013', name: '黄涛',  gender: '男', college_id: 1, major: '软件工程', grade: 2021, status: '在读', phone: '13812345613', email: 'huangtao@email.com' },
+    { id: 14, student_no: 'S20210014', name: '林雪',  gender: '女', college_id: 1, major: '软件工程', grade: 2021, status: '在读', phone: '13812345614', email: 'linxue@email.com' },
+    { id: 15, student_no: 'S20210015', name: '许亮',  gender: '男', college_id: 1, major: '软件工程', grade: 2021, status: '在读', phone: '13812345615', email: 'xuliang@email.com' },
+    { id: 16, student_no: 'S20210016', name: '何文',  gender: '男', college_id: 1, major: '网络工程', grade: 2021, status: '在读', phone: '13812345616', email: 'hewen@email.com' },
+    { id: 17, student_no: 'S20210017', name: '郑梅',  gender: '女', college_id: 1, major: '网络工程', grade: 2021, status: '在读', phone: '13812345617', email: 'zhengmei@email.com' },
+    { id: 18, student_no: 'S20210018', name: '杨波',  gender: '男', college_id: 1, major: '网络工程', grade: 2021, status: '在读', phone: '13812345618', email: 'yangbo@email.com' },
+    { id: 19, student_no: 'S20210019', name: '罗佳',  gender: '女', college_id: 1, major: '网络工程', grade: 2021, status: '在读', phone: '13812345619', email: 'luojia@email.com' },
+    { id: 20, student_no: 'S20210020', name: '高鹏',  gender: '男', college_id: 1, major: '网络工程', grade: 2021, status: '在读', phone: '13812345620', email: 'gaopeng@email.com' },
     
     { id: 21, student_no: 'S20220001', name: '张伟', gender: '男', college_id: 1, major: '计算机科学与技术', grade: 2022, status: '在读' },
     { id: 22, student_no: 'S20220002', name: '李娜', gender: '女', college_id: 1, major: '计算机科学与技术', grade: 2022, status: '在读' },
@@ -335,7 +334,6 @@ const realData = {
     { id: 163, student_no: 'S20210053', name: '王敏', gender: '女', college_id: 3, major: '英语', grade: 2021, status: '在读' },
     { id: 164, student_no: 'S20210054', name: '刘磊', gender: '男', college_id: 3, major: '英语', grade: 2021, status: '在读' },
     { id: 165, student_no: 'S20210055', name: '陈浩', gender: '男', college_id: 3, major: '英语', grade: 2021, status: '在读' },
-    
     { id: 166, student_no: 'S20220041', name: '赵丽', gender: '女', college_id: 3, major: '汉语言文学', grade: 2022, status: '在读' },
     { id: 167, student_no: 'S20220042', name: '吴勇', gender: '男', college_id: 3, major: '汉语言文学', grade: 2022, status: '在读' },
     { id: 168, student_no: 'S20220043', name: '周红', gender: '女', college_id: 3, major: '汉语言文学', grade: 2022, status: '在读' },
@@ -351,7 +349,6 @@ const realData = {
     { id: 178, student_no: 'S20220053', name: '罗勇', gender: '男', college_id: 3, major: '英语', grade: 2022, status: '在读' },
     { id: 179, student_no: 'S20220054', name: '高雪', gender: '女', college_id: 3, major: '英语', grade: 2022, status: '在读' },
     { id: 180, student_no: 'S20220055', name: '林涛', gender: '男', college_id: 3, major: '英语', grade: 2022, status: '在读' },
-    
     { id: 181, student_no: 'S20230041', name: '张伟', gender: '男', college_id: 3, major: '汉语言文学', grade: 2023, status: '在读' },
     { id: 182, student_no: 'S20230042', name: '李娜', gender: '女', college_id: 3, major: '汉语言文学', grade: 2023, status: '在读' },
     { id: 183, student_no: 'S20230043', name: '王强', gender: '男', college_id: 3, major: '汉语言文学', grade: 2023, status: '在读' },
@@ -530,7 +527,6 @@ const realData = {
     { id: 343, student_no: 'S20210098', name: '孙丽', gender: '女', college_id: 6, major: '护理学', grade: 2021, status: '在读' },
     { id: 344, student_no: 'S20210099', name: '朱勇', gender: '男', college_id: 6, major: '护理学', grade: 2021, status: '在读' },
     { id: 345, student_no: 'S20210100', name: '马红', gender: '女', college_id: 6, major: '护理学', grade: 2021, status: '在读' },
-    
     { id: 346, student_no: 'S20220086', name: '黄涛', gender: '男', college_id: 6, major: '临床医学', grade: 2022, status: '在读' },
     { id: 347, student_no: 'S20220087', name: '林雪', gender: '女', college_id: 6, major: '临床医学', grade: 2022, status: '在读' },
     { id: 348, student_no: 'S20220088', name: '许亮', gender: '男', college_id: 6, major: '临床医学', grade: 2022, status: '在读' },
@@ -546,10 +542,6 @@ const realData = {
     { id: 358, student_no: 'S20220098', name: '陈娟', gender: '女', college_id: 6, major: '护理学', grade: 2022, status: '在读' },
     { id: 359, student_no: 'S20220099', name: '刘军', gender: '男', college_id: 6, major: '护理学', grade: 2022, status: '在读' },
     { id: 360, student_no: 'S20220100', name: '吴梅', gender: '女', college_id: 6, major: '护理学', grade: 2022, status: '在读' },
-    
-    { id: 361, student_no: 'S20230086', name: '周峰', gender: '男', college_id: 6, major: '临床医学', grade: 2023, status: '在读' },
-    { id: 362, student_no: 'S20230087', name: '徐燕', gender: '女', college_id: 6, major: '临床医学', grade: 2023, status: '在读' },
-    { id: 363, student_no: 'S20230088', name: '孙杰', gender: '男', college_id: 6, major: '临床医学', grade: 2023, status: '在读' },
     { id: 364, student_no: 'S20230089', name: '朱琳', gender: '女', college_id: 6, major: '临床医学', grade: 2023, status: '在读' },
     { id: 365, student_no: 'S20230090', name: '马涛', gender: '男', college_id: 6, major: '临床医学', grade: 2023, status: '在读' },
     { id: 366, student_no: 'S20230091', name: '黄丽', gender: '女', college_id: 6, major: '临床医学', grade: 2023, status: '在读' },
@@ -721,7 +713,6 @@ const realData = {
     { id: 518, student_no: 'S20220143', name: '林涛', gender: '男', college_id: 9, major: '运动训练', grade: 2022, status: '在读' },
     { id: 519, student_no: 'S20220144', name: '张静', gender: '女', college_id: 9, major: '运动训练', grade: 2022, status: '在读' },
     { id: 520, student_no: 'S20220145', name: '李强', gender: '男', college_id: 9, major: '运动训练', grade: 2022, status: '在读' },
-    
     { id: 521, student_no: 'S20230131', name: '王敏', gender: '女', college_id: 9, major: '体育教育', grade: 2023, status: '在读' },
     { id: 522, student_no: 'S20230132', name: '刘磊', gender: '男', college_id: 9, major: '体育教育', grade: 2023, status: '在读' },
     { id: 523, student_no: 'S20230133', name: '陈浩', gender: '男', college_id: 9, major: '体育教育', grade: 2023, status: '在读' },
@@ -743,7 +734,6 @@ const realData = {
     { id: 538, student_no: 'S20240103', name: '林涛', gender: '男', college_id: 9, major: '体育教育', grade: 2024, status: '在读' },
     { id: 539, student_no: 'S20240104', name: '张静', gender: '女', college_id: 9, major: '体育教育', grade: 2024, status: '在读' },
     { id: 540, student_no: 'S20240105', name: '李强', gender: '男', college_id: 9, major: '体育教育', grade: 2024, status: '在读' },
-    
     // 2025级学生数据 - 第一批（计算机学院和文学院）
     { id: 541, student_no: 'S20250001', name: '张明', gender: '男', college_id: 1, major: '计算机科学与技术', grade: 2025, status: '在读' },
     { id: 542, student_no: 'S20250002', name: '李娜', gender: '女', college_id: 1, major: '计算机科学与技术', grade: 2025, status: '在读' },
@@ -906,7 +896,6 @@ const realData = {
     { id: 28, course_code: 'EN003', course_name: '材料力学', college_id: 5, credits: 3.0, course_type: 'required', delivery_mode: '线下课', teacher_id: 65, semester: '2025-2' },
     { id: 29, course_code: 'EN004', course_name: '工程制图', college_id: 5, credits: 3.0, course_type: 'required', delivery_mode: '线下课', teacher_id: 66, semester: '2025-2' },
     { id: 30, course_code: 'EN005', course_name: '热力学', college_id: 5, credits: 3.0, course_type: 'required', delivery_mode: '线下课', teacher_id: 67, semester: '2025-2' },
-    
     // 医学院课程
     { id: 31, course_code: 'MD001', course_name: '人体解剖学', college_id: 6, credits: 4.0, course_type: 'required', delivery_mode: '线下课', teacher_id: 75, semester: '2025-2' },
     { id: 32, course_code: 'MD002', course_name: '生理学', college_id: 6, credits: 3.0, course_type: 'required', delivery_mode: '线下课', teacher_id: 76, semester: '2025-2' },
@@ -927,7 +916,6 @@ const realData = {
     { id: 41, course_code: 'PE002', course_name: '运动生理学', college_id: 9, credits: 3.0, course_type: 'required', delivery_mode: '线下课', teacher_id: 112, semester: '2025-2' },
     { id: 42, course_code: 'PE003', course_name: '运动训练学', college_id: 9, credits: 3.0, course_type: 'required', delivery_mode: '线下课', teacher_id: 113, semester: '2025-2' }
   ],
-
   // 用户账号数据 (为每个学生和老师创建登录账号)
   users: [
     // 管理员账号
@@ -1708,10 +1696,6 @@ const realData = {
 { id: 620, username: 'S20210139', password: '123456', role: 'student', name: '张静', student_id: 499 },
 // student_id=500：文档id=500，S20210140，李强
 { id: 621, username: 'S20210140', password: '123456', role: 'student', name: '李强', student_id: 500 },
-// student_id=501：文档id=501，S20210141，王敏
-{ id: 622, username: 'S20210141', password: '123456', role: 'student', name: '王敏', student_id: 501 },
-// student_id=502：文档id=502，S20210142，刘磊
-{ id: 623, username: 'S20210142', password: '123456', role: 'student', name: '刘磊', student_id: 502 },
 // student_id=503：文档id=503，S20210143，陈浩
 { id: 624, username: 'S20210143', password: '123456', role: 'student', name: '陈浩', student_id: 503 },
 // student_id=504：文档id=504，S20210144，赵丽
@@ -1896,7 +1880,6 @@ const realData = {
     { id: 765, username: 'S20250104', password: '123456', role: 'student', name: '郭敏', student_id: 644 },
     { id: 766, username: 'S20250105', password: '123456', role: 'student', name: '何伟', student_id: 645 }
   ],
-
   // 报修数据
   repairs: [
     { id: 1, student_id: 1, student_name: '张明', student_no: 'S20210001', room: 'A101', equipment: '空调', problem: '空调不制冷', description: '宿舍空调无法制冷，温度一直很高', status: 'pending', priority: 'high', created_at: '2024-01-15 09:30:00', updated_at: '2024-01-15 09:30:00' },
@@ -1910,7 +1893,6 @@ const realData = {
     { id: 9, student_id: 9, student_name: '徐浩', student_no: 'S20210009', room: 'A303', equipment: '窗户', problem: '窗户无法关闭', description: '宿舍窗户卡住无法正常关闭', status: 'completed', priority: 'medium', created_at: '2024-01-11 15:10:00', updated_at: '2024-01-12 10:30:00' },
     { id: 10, student_id: 10, student_name: '孙丽', student_no: 'S20210010', room: 'A401', equipment: '洗衣机', problem: '洗衣机故障', description: '公共洗衣机无法正常运转', status: 'pending', priority: 'medium', created_at: '2024-01-16 07:45:00', updated_at: '2024-01-16 07:45:00' }
   ],
-
   // 班级数据 (基于现有学生数据生成)
   classes: [
     // 计算机学院班级
@@ -2077,7 +2059,6 @@ const realData = {
     { id: 109, name: '体育学院2025级1班', college_id: 9, grade: 2025, major: '体育教育', class_teacher: '吕老师', student_count: 5, status: '在读' },
     { id: 110, name: '体育学院2025级2班', college_id: 9, grade: 2025, major: '运动训练', class_teacher: '施老师', student_count: 5, status: '在读' }
   ],
-
   // 年级数据
   grades: [
     { 
@@ -2267,13 +2248,11 @@ const realData = {
     { id: 61, student_id: 3, course_id: 44, selected_at: '2025-02-01T08:00:00Z' },
     { id: 62, student_id: 4, course_id: 44, selected_at: '2025-02-01T08:00:00Z' },
     { id: 63, student_id: 5, course_id: 44, selected_at: '2025-02-01T08:00:00Z' },
-    
     // 学生1-4选修高级数据结构（course_id: 45）
     { id: 64, student_id: 1, course_id: 45, selected_at: '2025-02-01T08:00:00Z' }, // 高级数据结构
     { id: 65, student_id: 2, course_id: 45, selected_at: '2025-02-01T08:00:00Z' },
     { id: 66, student_id: 3, course_id: 45, selected_at: '2025-02-01T08:00:00Z' },
     { id: 67, student_id: 4, course_id: 45, selected_at: '2025-02-01T08:00:00Z' },
-    
     // 学生1-3选修算法竞赛（course_id: 46）
     { id: 68, student_id: 1, course_id: 46, selected_at: '2025-02-01T08:00:00Z' }, // 算法竞赛
     { id: 69, student_id: 2, course_id: 46, selected_at: '2025-02-01T08:00:00Z' },
@@ -2554,11 +2533,11 @@ const realData = {
 
   // 教学资料表（T001的数据）
   teaching_materials: [
-    { id: 1, course_id: 1, course_name: '数据结构', title: '第一章：绪论', type: 'ppt', file_url: '/files/materials/chapter1.ppt', description: '数据结构的基本概念和分类', teacher_id: 1, created_at: '2025-02-01 10:00:00', download_count: 25 },
-    { id: 2, course_id: 1, course_name: '数据结构', title: '第二章：线性表', type: 'pdf', file_url: '/files/materials/chapter2.pdf', description: '线性表的定义、存储结构和基本操作', teacher_id: 1, created_at: '2025-02-08 10:00:00', download_count: 22 },
-    { id: 3, course_id: 1, course_name: '数据结构', title: '第三章：栈和队列', type: 'video', file_url: '/files/materials/chapter3.mp4', description: '栈和队列的实现和应用', teacher_id: 1, created_at: '2025-02-15 10:00:00', download_count: 18 },
-    { id: 4, course_id: 1, course_name: '数据结构', title: '实验指导书', type: 'pdf', file_url: '/files/materials/lab_guide.pdf', description: '数据结构实验课程指导书', teacher_id: 1, created_at: '2025-02-10 10:00:00', download_count: 30 },
-    { id: 5, course_id: 1, course_name: '数据结构', title: '代码示例：线性表操作', type: 'code', file_url: '/files/materials/list_example.cpp', description: '线性表操作的完整代码示例', teacher_id: 1, created_at: '2025-02-12 10:00:00', download_count: 20 }
+    { id: 1, course_id: 1, course_name: '数据结构', title: '第一章：绪论', type: 'ppt', file_size: '12MB', file_url: '/files/materials/chapter1.ppt', description: '数据结构的基本概念和分类', teacher_id: 1, created_at: '2025-02-01 10:00:00', download_count: 25 },
+    { id: 2, course_id: 1, course_name: '数据结构', title: '第二章：线性表', type: 'doc', file_size: '9MB', file_url: '/files/materials/chapter2.pdf', description: '线性表的定义、存储结构和基本操作', teacher_id: 1, created_at: '2025-02-08 10:00:00', download_count: 22 },
+    { id: 3, course_id: 1, course_name: '数据结构', title: '第三章：栈和队列', type: 'video', file_size: '68MB', file_url: '/files/materials/chapter3.mp4', description: '栈和队列的实现和应用', teacher_id: 1, created_at: '2025-02-15 10:00:00', download_count: 18 },
+    { id: 4, course_id: 1, course_name: '数据结构', title: '实验指导书', type: 'doc', file_size: '17MB', file_url: '/files/materials/lab_guide.pdf', description: '数据结构实验课程指导书', teacher_id: 1, created_at: '2025-02-10 10:00:00', download_count: 30 },
+    { id: 5, course_id: 1, course_name: '数据结构', title: '代码示例：线性表操作', type: 'other', file_size: '0.8MB', file_url: '/files/materials/list_example.cpp', description: '线性表操作的完整代码示例', teacher_id: 1, created_at: '2025-02-12 10:00:00', download_count: 20 }
   ]
 }
 
@@ -2618,7 +2597,6 @@ class RealDatabaseService {
       console.error('合并新数据失败:', error)
     }
   }
-
   // 从本地存储加载数据
   loadDataFromStorage() {
     try {
@@ -2674,7 +2652,6 @@ class RealDatabaseService {
           console.log('本地数据中缺少homework字段，添加默认作业数据')
           parsedData.homework = realData.homework
         }
-        
         // 确保homework_submissions字段存在，如果不存在则添加
         if (!parsedData.homework_submissions) {
           console.log('本地数据中缺少homework_submissions字段，添加默认作业提交数据')
@@ -2818,7 +2795,6 @@ class RealDatabaseService {
     
     return this.data.students || []
   }
-
   async getTeachers() {
     if (!this.isConnected) {
       await this.connect()
@@ -2861,7 +2837,6 @@ class RealDatabaseService {
     console.log('添加报修记录成功:', newRepair)
     return newRepair
   }
-
   async updateRepair(id, repairData) {
     if (!this.isConnected) {
       await this.connect()
@@ -3010,7 +2985,6 @@ class RealDatabaseService {
     console.log('更新学院成功:', this.data.colleges[index])
     return this.data.colleges[index]
   }
-
   async deleteCollege(id) {
     if (!this.isConnected) {
       await this.connect()
@@ -3063,7 +3037,6 @@ class RealDatabaseService {
     console.log('添加学生成功:', newStudent)
     return newStudent
   }
-
   async updateStudent(id, studentData) {
     if (!this.isConnected) {
       await this.connect()
@@ -3199,7 +3172,6 @@ class RealDatabaseService {
     console.log('删除教师成功:', deletedTeacher)
     return deletedTeacher
   }
-
   // 课程管理
   async addCourse(courseData) {
     if (!this.isConnected) {
@@ -3255,7 +3227,6 @@ class RealDatabaseService {
     console.log('删除课程成功:', deletedCourse)
     return deletedCourse
   }
-
   // 班级管理
   async getClasses() {
     if (!this.isConnected) {
@@ -3389,7 +3360,6 @@ class RealDatabaseService {
 
     return this.data.users.filter(u => u.role === 'student')
   }
-
   // 重置用户密码
   async resetUserPassword(userId, newPassword = '123456') {
     if (!this.isConnected) {
@@ -3445,7 +3415,6 @@ class RealDatabaseService {
 
     console.log('学生班级分配完成')
   }
-
   // 更新班级学生数量
   async updateClassStudentCounts() {
     if (!this.isConnected) {
@@ -3584,7 +3553,6 @@ class RealDatabaseService {
     console.log('更新年级成功:', this.data.grades[index])
     return this.data.grades[index]
   }
-
   // 删除年级
   async deleteGrade(gradeId) {
     if (!this.isConnected) {
@@ -3636,7 +3604,6 @@ class RealDatabaseService {
       this.saveDataToStorage()
     }
   }
-
   // 根据年级状态更新该年级下所有学生和班级的状态
   async updateStudentsStatusByGrade(gradeYear, gradeStatus) {
     if (!this.isConnected) {
@@ -3777,7 +3744,6 @@ class RealDatabaseService {
     console.log('添加专业成功:', newMajor)
     return newMajor
   }
-
   // 更新专业
   async updateMajor(majorId, majorData) {
     if (!this.isConnected) {
@@ -3835,7 +3801,6 @@ class RealDatabaseService {
     console.log('删除专业成功:', major)
     return true
   }
-
   // 更新专业统计信息
   async updateMajorStatistics() {
     if (!this.isConnected) {
@@ -3953,7 +3918,6 @@ class RealDatabaseService {
       }
     })
   }
-
   async getPermissionPoints() {
     if (!this.isConnected) {
       await this.connect()
@@ -4023,7 +3987,6 @@ class RealDatabaseService {
     
     return { success: true, data: newPoint }
   }
-
   // 更新权限点
   async updatePermissionPoint(id, pointData) {
     if (!this.isConnected) {
@@ -4103,7 +4066,6 @@ class RealDatabaseService {
     // 从student_courses表中获取学生的课程
     const studentCourses = this.data.student_courses || []
     const courses = this.data.courses || []
-    
     console.log('- studentCourses 原始数据:', studentCourses)
     console.log('- courses 原始数据:', courses)
     
@@ -4113,7 +4075,7 @@ class RealDatabaseService {
       1: { day: 1, startTime: '08:00', endTime: '11:10', classroom: 'A101', teacher_id: 1, periods: 4 }, // 数据结构 - 周一 4节 (08:00-11:10)
       47: { day: 1, startTime: '14:00', endTime: '17:10', classroom: 'A205', teacher_id: 1, periods: 4 }, // 数据结构实验 - 周一 4节 (14:00-17:10)
       
-      // T001教师的课程 - 周二（调整以避免与“操作系统”上午冲突）
+      // T001教师的课程 - 周二（调整以避免与"操作系统"上午冲突）
       43: { day: 2, startTime: '14:00', endTime: '15:30', classroom: 'A201', teacher_id: 1, periods: 2 }, // 算法导论 - 周二 2节 (14:00-15:30)
       
       // T001教师的课程 - 周三
@@ -4217,7 +4179,6 @@ class RealDatabaseService {
     
     return this.data.courses || []
   }
-
   // 获取所有学生选课记录
   async getAllStudentCourses() {
     if (!this.isConnected) {
@@ -4301,7 +4262,6 @@ class RealDatabaseService {
     
     return leaves.filter(leave => leave.student_id === studentId)
   }
-
   // 添加学生课程
   async addStudentCourse(studentId, courseId) {
     if (!this.isConnected) {
@@ -4412,7 +4372,6 @@ class RealDatabaseService {
     
     return filtered
   }
-
   // 获取作业提交记录
   async getHomeworkSubmissions(homeworkId) {
     if (!this.isConnected) {
@@ -4496,7 +4455,6 @@ class RealDatabaseService {
     }
     return { success: false, message: 'material not found' }
   }
-
   async updateTeacherMaterial(id, update) {
     if (!this.isConnected) {
       await this.connect()
@@ -4592,7 +4550,6 @@ class RealDatabaseService {
     }
     return { success: false, message: 'exam not found' }
   }
-
   async upsertExamScore(examId, studentId, payload) {
     if (!this.isConnected) {
       await this.connect()

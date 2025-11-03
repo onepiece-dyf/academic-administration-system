@@ -115,18 +115,10 @@
     </el-row>
 
     <!-- 学生列表 -->
-    <el-card class="table-card">
-      <el-table :data="filteredStudents" v-loading="loading" stripe>
-        <el-table-column prop="id" label="ID" width="80" />
-        <el-table-column prop="studentId" label="学号" width="120" />
+    <el-card class="table-card" style="overflow-x:auto;">
+      <el-table :data="filteredStudents" v-loading="loading" stripe style="min-width:1000px">
+        <el-table-column prop="studentId" label="学号" width="130" />
         <el-table-column prop="name" label="姓名" width="100" />
-        <el-table-column prop="gender" label="性别" width="80">
-          <template #default="{ row }">
-            <el-tag :type="row.gender === '男' ? 'primary' : 'success'" size="small">
-              {{ row.gender }}
-            </el-tag>
-          </template>
-        </el-table-column>
         <el-table-column prop="phone" label="联系电话" width="130" />
         <el-table-column prop="email" label="邮箱" width="180" show-overflow-tooltip />
         <el-table-column prop="className" label="班级" width="150" />
@@ -141,15 +133,9 @@
         </el-table-column>
         <el-table-column label="操作" width="200" fixed="right">
           <template #default="{ row }">
-            <el-button type="primary" size="small" @click="editStudent(row)">
-              编辑
-            </el-button>
-            <el-button type="info" size="small" @click="viewStudent(row)">
-              详情
-            </el-button>
-            <el-button type="danger" size="small" @click="deleteStudent(row)">
-              删除
-            </el-button>
+            <el-button type="primary" size="small" @click="editStudent(row)">编辑</el-button>
+            <el-button type="info" size="small" @click="viewStudent(row)">详情</el-button>
+            <el-button type="danger" size="small" @click="deleteStudent(row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -699,21 +685,22 @@ const loadStudents = async () => {
     students.value = studentData.map(student => {
       const college = collegeData.find(c => c.id === student.college_id)
       const classInfo = classData.find(c => c.id === student.class_id)
-      
+      const pyname = simplePinyin(student.name)
       return {
         id: student.id,
         studentId: student.student_no,
         name: student.name,
         gender: student.gender,
-        phone: `138${String(student.id).padStart(8, '0')}`, // 生成模拟电话
-        email: `${student.name.toLowerCase()}@university.edu.cn`, // 生成模拟邮箱
+        phone: student.phone, // 确保包含手机号
+        email: student.email, // 确保包含邮箱
         className: classInfo?.name || `${student.major}${student.grade}-1班`,
         collegeName: college?.name || '未知学院',
         enrollmentYear: String(student.grade),
         status: student.status === '在读' ? 'active' : 'graduated',
-        address: '北京市朝阳区' // 模拟地址
+        address: '北京市朝阳区'
       }
     })
+    console.log('students after mapping', students.value)
     
     // 更新学院数据
     colleges.value = collegeData.map(college => ({
@@ -739,6 +726,13 @@ const loadStudents = async () => {
   } finally {
     loading.value = false
   }
+}
+
+// 工具函数：将中文名转换为拼音（首字母或全拼，简单实现）
+function simplePinyin(str) {
+  // 这里只做简单首字母+英文名处理，实用环境建议用第三方库如 pinyin-pro
+  const map = {'张':'zhang','明':'ming','李':'li','华':'hua','王':'wang','芳':'fang','刘':'liu','强':'qiang','陈':'chen','静':'jing','赵':'zhao','军':'jun','吴':'wu','敏':'min','周':'zhou','磊':'lei','徐':'xu','浩':'hao','孙':'sun','丽':'li','朱':'zhu','勇':'yong','马':'ma','红':'hong','黄':'huang','涛':'tao','林':'lin','雪':'xue','许':'xu','亮':'liang','何':'he','文':'wen','郑':'zheng','梅':'mei','杨':'yang','波':'bo','罗':'luo','佳':'jia','高':'gao','鹏':'peng'};
+  return (str || '').split('').map(s => map[s] || s).join('').toLowerCase();
 }
 
 onMounted(() => {

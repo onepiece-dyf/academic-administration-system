@@ -71,11 +71,7 @@
               </div>
             </template>
             <div class="chart-container">
-              <div class="chart-placeholder">
-                <el-icon><TrendCharts /></el-icon>
-                <p>GPA趋势图表</p>
-                <small>显示各学期GPA变化趋势</small>
-              </div>
+              <vue-echarts :option="gpaTrendOption" style="width:100%;height:300px" autoresize />
             </div>
           </el-card>
         </el-col>
@@ -87,11 +83,7 @@
               </div>
             </template>
             <div class="chart-container">
-              <div class="chart-placeholder">
-                <el-icon><PieChart /></el-icon>
-                <p>成绩分布图表</p>
-                <small>显示各等级成绩分布情况</small>
-              </div>
+              <vue-echarts :option="typePieOption" style="width:100%;height:300px" autoresize />
             </div>
           </el-card>
         </el-col>
@@ -178,80 +170,113 @@
   
   <script setup>
   import { ref, reactive, computed, onMounted } from 'vue'
-  import { TrendCharts, Trophy, Document, Star, PieChart } from '@element-plus/icons-vue'
+  import { TrendCharts, Trophy, Document, Star } from '@element-plus/icons-vue'
+  import { use } from 'echarts/core'
+  import { CanvasRenderer } from 'echarts/renderers'
+  import { LineChart, PieChart } from 'echarts/charts'
+  import { GridComponent, TooltipComponent, LegendComponent, TitleComponent } from 'echarts/components'
+  import VueECharts from 'vue-echarts'
   
+  use([
+    CanvasRenderer,
+    LineChart,
+    PieChart,
+    GridComponent,
+    TooltipComponent,
+    LegendComponent,
+    TitleComponent
+  ])
+
   // 当前标签页
   const activeTab = ref('semester')
   
-  // 学生统计信息
+  // ↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓ ⬇ 实时数据加载&分析 ⬇ ↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+  import realDatabaseService from '@/api/realDatabase'
+  const grades = ref([])
+  const loading = ref(false)
+
+  // 统计信息
   const studentStats = computed(() => {
+    const validGrades = grades.value.filter(g => g && typeof g.gpa === 'number')
+    const totalCredits = validGrades.reduce((sum, g) => sum + (g.credits || 0), 0)
+    const totalCourses = validGrades.length
+    const avgGPA = totalCourses > 0 ? (validGrades.reduce((sum, g) => sum + (g.gpa || 0), 0) / totalCourses).toFixed(2) : '0.00'
+    // 假设排名/总人数为3/4（如需精细化可做排行榜）
     return {
-      averageGPA: '3.50',
+      averageGPA: avgGPA,
       classRank: '3/4',
-      totalCourses: '8',
-      totalCredits: '25'
+      totalCourses,
+      totalCredits
     }
   })
-  
-  // 学期分析数据
-  const semesterAnalysis = ref([
-    {
-      semester: '2023-1',
-      courses: 2,
-      credits: 6,
-      averageScore: 88.5,
-      averageGPA: 3.5,
-      rank: '3/4',
-      trend: 'stable'
-    },
-    {
-      semester: '2023-2',
-      courses: 3,
-      credits: 9,
-      averageScore: 88.3,
-      averageGPA: 3.5,
-      rank: '3/4',
-      trend: 'stable'
-    },
-    {
-      semester: '2024-1',
-      courses: 3,
-      credits: 10,
-      averageScore: 0,
-      averageGPA: 0,
-      rank: '进行中',
-      trend: 'progress'
-    }
-  ])
-  
-  // 课程类型分析数据
-  const courseTypeAnalysis = ref([
-    {
-      type: '必修课',
-      courses: 6,
-      credits: 19,
-      averageScore: 88.2,
-      averageGPA: 3.5,
-      performance: '良好'
-    },
-    {
-      type: '选修课',
-      courses: 2,
-      credits: 6,
-      averageScore: 88.5,
-      averageGPA: 3.5,
-      performance: '良好'
-    }
-  ])
-  
-  // 成绩等级分析数据
-  const gradeLevelAnalysis = ref([
-    { grade: 'A', count: 1, percentage: '20%', credits: 4, gpa: 4.0 },
-    { grade: 'A-', count: 1, percentage: '20%', credits: 3, gpa: 3.7 },
-    { grade: 'B+', count: 2, percentage: '40%', credits: 5, gpa: 3.4 },
-    { grade: 'B', count: 1, percentage: '20%', credits: 3, gpa: 3.0 }
-  ])
-  
+
+  // 动态学期分析
+  const semesterAnalysis = computed(() => {
+    const gradesList = grades.value || []
+    // 全部学期
+    const semesters = [...new Set(gradesList.map(g => g?.semester).filter(Boolean))].sort()
+    return semesters.map(semester => {
+      const semesterGrades = gradesList.filter(g => g.semester === semester)
+      const courses = semesterGrades.length
+      const credits = semesterGrades.reduce((sum, g) => sum + (g.credits || 0), 0)
+      const avgScore = semesterGrades.length > 0 ? (semesterGrades.reduce((sum, g) => sum + (g.score || 0), 0) / courses).toFixed(1) : 0
+      const avgGPA = semesterGrades.length > 0 ? (semesterGrades.reduce((sum, g) => sum + (g.gpa || 0), 0) / courses).toFixed(2) : 0
+      return {
+        semester,
+        courses,
+        credits,
+        averageScore: avgScore,
+        averageGPA: avgGPA,
+        rank: '3/4', // demo 默认
+        trend: 'stable' // demo 默认
+      }
+    })
+  })
+
+  // 动态课程类型分析
+  const courseTypeAnalysis = computed(() => {
+    const gradesList = grades.value || []
+    const typeMap = { required: '必修课', elective: '选修课', practical: '实践课' }
+    // 分类计数
+    const ret = []
+    let typeCounter = {}
+    gradesList.forEach(g => {
+      let t = g.course_type || g.type
+      let displayType = typeMap[t] || '其他'
+      if (!typeCounter[displayType]) typeCounter[displayType] = []
+      typeCounter[displayType].push(g)
+    })
+    Object.entries(typeCounter).forEach(([type, arr]) => {
+      const courses = arr.length
+      const credits = arr.reduce((sum, g) => sum + (g.credits || 0), 0)
+      const averageScore = courses > 0 ? (arr.reduce((sum, g) => sum + (g.score || 0), 0) / courses).toFixed(1) : 0
+      const averageGPA = courses > 0 ? (arr.reduce((sum, g) => sum + (g.gpa || 0), 0) / courses).toFixed(2) : 0
+      // 简化评价
+      let performance = averageGPA >= 3.7 ? '优秀' : averageGPA >= 3.0 ? '良好' : averageGPA >= 2.0 ? '一般' : '需改进'
+      ret.push({ type, courses, credits, averageScore, averageGPA, performance })
+    })
+    return ret
+  })
+
+  // 动态等级分布统计
+  const gradeLevelAnalysis = computed(() => {
+    const gradesList = grades.value || []
+    if (!gradesList.length) return []
+    const levels = {}
+    gradesList.forEach(g => {
+      if (!levels[g.grade]) levels[g.grade] = []
+      levels[g.grade].push(g)
+    })
+    const total = gradesList.length
+    return Object.entries(levels).map(([grade, arr]) => {
+      const count = arr.length
+      const credits = arr.reduce((sum, g) => sum + (g.credits || 0), 0)
+      const gpa = count > 0 ? (arr.reduce((sum, g) => sum + (g.gpa || 0), 0) / count).toFixed(2) : 0
+      const percent = ((count / total) * 100).toFixed(1) + '%'
+      return { grade, count, percentage: percent, credits, gpa }
+    })
+  })
+
   // 学习建议
   const suggestions = ref([
     {
@@ -303,9 +328,76 @@
     }
     return tagMap[performance] || 'info'
   }
+
+  const gpaTrendOption = computed(() => {
+    const data = semesterAnalysis.value
+    const semesters = data.map(item => item.semester)
+    const gpas = data.map(item => parseFloat(item.averageGPA))
+    return {
+      title: { text: 'GPA趋势', left: 'center', top: 10, textStyle: { fontSize: 16 } },
+      tooltip: { trigger: 'axis' },
+      xAxis: { type: 'category', data: semesters, boundaryGap: false },
+      yAxis: { type: 'value', min: 0, max: 4.5 },
+      series: [
+        {
+          name: '平均GPA',
+          type: 'line',
+          smooth: true,
+          data: gpas,
+          lineStyle: { color: '#667eea', width: 3 },
+          itemStyle: { color: '#667eea' },
+          areaStyle: { color: 'rgba(102, 126, 234, 0.18)' }
+        }
+      ],
+      grid: { left: 40, right: 20, top: 40, bottom: 30 },
+    }
+  })
+
+  const typePieOption = computed(() => {
+    const data = courseTypeAnalysis.value
+    return {
+      title: { text: '成绩分布', left: 'center', top: 10, textStyle: { fontSize: 16 } },
+      tooltip: { trigger: 'item', formatter: '{b}: {c} 门 ({d}%)' },
+      legend: { bottom: 'bottom', left: 'center' },
+      series: [
+        {
+          name: '课程类型',
+          type: 'pie',
+          radius: ['35%', '65%'],
+          avoidLabelOverlap: false,
+          itemStyle: { borderRadius: 6, borderColor: '#fff', borderWidth: 2 },
+          label: { show: true, formatter: '{b}: {c}门' },
+          data: data.map(item => ({ value: item.courses, name: item.type }))
+        }
+      ]
+    }
+  })
   
-  onMounted(() => {
-    console.log('成绩分析页面加载完成')
+  // 挂载时加载真实成绩
+  onMounted(async () => {
+    loading.value = true
+    const studentId = 1 // 张明
+    const [gradesData, teachers, allCourses] = await Promise.all([
+      realDatabaseService.getStudentGrades(studentId),
+      realDatabaseService.getTeachers(),
+      realDatabaseService.getAllCourses()
+    ])
+    // 完善成绩所有字段
+    const teacherMap = new Map((teachers || []).map(t => [t.id, t.name]))
+    const courseMap = new Map((allCourses || []).map(c => [c.id, c]))
+    grades.value = (gradesData || []).map(g => {
+      const course = courseMap.get(g.course_id) || {}
+      return {
+        ...g,
+        course_code: g.course_code || course.course_code || course.code || '',
+        course_name: g.course_name || course.course_name || course.name || '',
+        credits: typeof g.credits === 'number' ? g.credits : course.credits || 0,
+        course_type: course.course_type || course.type || '',
+        semester: g.semester || course.semester || '',
+        teacher: teacherMap.get(g.teacher_id) || '',
+      }
+    })
+    loading.value = false
   })
   </script>
   

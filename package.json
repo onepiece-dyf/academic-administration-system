@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "EduVision Elite - 智慧教育管理平台，基于Vue3的下一代教育管理系统",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --host 127.0.0.1 --port 5174",
     "build": "vite build",
     "preview": "vite preview",
     "serve": "vite preview"

@@ -335,16 +335,55 @@ const totalCourses = ref(0)
 const loadCourses = async () => {
   try {
     loading.value = true
-    const [allCourses, teachers] = await Promise.all([
+    const [studentCourses, allCourses, teachers] = await Promise.all([
+      realDatabaseService.getAllStudentCourses?.() || Promise.resolve([]),
       realDatabaseService.getAllCourses(),
       realDatabaseService.getTeachers()
     ])
     const teacherMap = new Map((teachers || []).map(t => [t.id, t.name]))
+    // 用 student_courses 统计已选人数
+    const courseSelectedCount = {}
+    ;(studentCourses || []).forEach(sc => {
+      if (sc.course_id) courseSelectedCount[sc.course_id] = (courseSelectedCount[sc.course_id] || 0) + 1
+    })
+    // 获取 courseTimeMap（要和student课程页面完全一致）
+    let courseTimeMap = {};
+    try {
+      courseTimeMap = (realDatabaseService.__proto__.courseTimeMap || realDatabaseService.courseTimeMap)
+        || window?.realDatabaseService?.courseTimeMap || {};
+    } catch (e) { courseTimeMap = {} }
+    if (!Object.keys(courseTimeMap).length && realDatabaseService.getStudentCourses) {
+      // 兜底用getStudentCourses里的静态表（已知存量是硬编码）
+      courseTimeMap = {
+        1: { day: 1, startTime: '08:00', endTime: '11:10', classroom: 'A101', periods: 4 },
+        2: { day: 2, startTime: '08:00', endTime: '11:10', classroom: 'A102', periods: 4 },
+        3: { day: 3, startTime: '08:00', endTime: '11:10', classroom: 'A103', periods: 4 },
+        4: { day: 4, startTime: '08:00', endTime: '11:10', classroom: 'A104', periods: 4 },
+        5: { day: 5, startTime: '08:00', endTime: '11:10', classroom: 'A105', periods: 4 },
+        6: { day: 1, startTime: '14:00', endTime: '15:30', classroom: 'A106', periods: 2 },
+        7: { day: 2, startTime: '14:00', endTime: '17:10', classroom: 'A107', periods: 4 },
+        8: { day: 1, startTime: '16:00', endTime: '17:30', classroom: 'A108', periods: 2 },
+        9: { day: 2, startTime: '19:00', endTime: '20:30', classroom: 'A109', periods: 2 },
+        10: { day: 3, startTime: '14:00', endTime: '15:30', classroom: 'A110', periods: 2 },
+        43: { day: 2, startTime: '14:00', endTime: '15:30', classroom: 'A201', periods: 2 },
+        44: { day: 3, startTime: '08:00', endTime: '11:10', classroom: 'A202', periods: 4 },
+        45: { day: 4, startTime: '14:00', endTime: '16:20', classroom: 'A203', periods: 3 },
+        46: { day: 5, startTime: '14:00', endTime: '15:30', classroom: 'A204', periods: 2 },
+        47: { day: 1, startTime: '14:00', endTime: '17:10', classroom: 'A205', periods: 4 }
+      }
+    }
     // 统一字段映射，保证表格可显示
     courses.value = (allCourses || []).map(c => {
-      // 类型转中文
       let rawType = c.course_type || c.type
       let displayType = rawType === 'required' ? '必修' : rawType === 'elective' ? '选修' : rawType === 'practical' ? '实践课' : (rawType || '')
+      // 与courseTimeMap对应
+      const extTime = courseTimeMap[c.id] || {}
+      const weekMap = {1:'周一',2:'周二',3:'周三',4:'周四',5:'周五',6:'周六',7:'周日'}
+      let scheduleStr = ''
+      if (extTime.day) scheduleStr += weekMap[extTime.day] || ''
+      if (extTime.startTime && extTime.endTime) scheduleStr += ` ${extTime.startTime}~${extTime.endTime}`
+      if (extTime.classroom) scheduleStr += ` ${extTime.classroom}`
+      scheduleStr = scheduleStr.trim()
       return {
         ...c,
         name: c.name || c.course_name || '',
@@ -354,13 +393,13 @@ const loadCourses = async () => {
         course_type: displayType,
         delivery_mode: c.delivery_mode,
         teacher: c.teacher || teacherMap.get(c.teacher_id) || '',
-        schedule: c.schedule,
-        location: c.location,
-        capacity: c.capacity,
-        selected: c.selected || 0,
-        weekDay: c.weekDay,
-        startTime: c.startTime,
-        endTime: c.endTime
+        schedule: scheduleStr,
+        location: extTime.classroom || c.location || c.classroom || '',
+        capacity: typeof c.capacity === 'number' ? c.capacity : 50,
+        selected: courseSelectedCount[c.id] || 0,
+        weekDay: extTime.day || c.weekDay,
+        startTime: extTime.startTime || c.startTime,
+        endTime: extTime.endTime || c.endTime
       }
     })
     console.log('加载的课程数据(已映射):', courses.value)
